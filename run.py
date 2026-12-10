@@ -16,9 +16,7 @@ def save():
     json.dump(state, open(STATE, "w"))
 
 now = datetime.now(bot.TZ)
-deadline = now.replace(minute=0, second=0, microsecond=0) + timedelta(minutes=59)
-if (deadline - now).total_seconds() < 20 * 60:
-    deadline += timedelta(hours=1)
+deadline = now + timedelta(minutes=int(os.environ.get("RUN_MINUTES", "340")))
 
 msg_cache = {"t": 0, "m": None}
 def message():
